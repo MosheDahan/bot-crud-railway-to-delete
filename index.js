@@ -54,5 +54,11 @@ bot.command('clear', async (ctx) => {
   ctx.reply('כל המשימות נמחקו ✅')
 })
 
+bot.command('count', async (ctx) => {
+  const result = await db.query('SELECT COUNT(*) FROM tasks WHERE done = false')
+  const count = result.rows[0].count
+  await ctx.reply(`נשארו לך ${count} משימות פתוחות`)
+})
+
 bot.start()
 console.log('הבוט רץ...')
